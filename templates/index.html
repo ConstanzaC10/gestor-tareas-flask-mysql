@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<section class="resumen">
+  {% for clave, etiqueta in ETIQUETAS_ESTADO.items() %}
+    <a class="tarjeta-resumen estado-{{ clave }}{% if filtros.estado == clave %} activa{% endif %}"
+       href="{{ url_for('index', estado=clave) }}">
+      <span class="numero">{{ conteo[clave] }}</span>
+      <span>{{ {'pendiente': 'Pendientes', 'en_progreso': 'En progreso', 'completada': 'Completadas'}[clave] }}</span>
+    </a>
+  {% endfor %}
+</section>
+
+<form class="filtros" method="get" action="{{ url_for('index') }}">
+  <input type="search" name="buscar" placeholder="Buscar por título o descripción"
+         value="{{ filtros.buscar }}" aria-label="Buscar">
+  <select name="estado" aria-label="Estado">
+    <option value="">Todos los estados</option>
+    {% for clave, etiqueta in ETIQUETAS_ESTADO.items() %}
+      <option value="{{ clave }}" {% if filtros.estado == clave %}selected{% endif %}>{{ etiqueta }}</option>
+    {% endfor %}
+  </select>
+  <select name="prioridad" aria-label="Prioridad">
+    <option value="">Todas las prioridades</option>
+    {% for clave, etiqueta in ETIQUETAS_PRIORIDAD.items() %}
+      <option value="{{ clave }}" {% if filtros.prioridad == clave %}selected{% endif %}>{{ etiqueta }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="boton">Filtrar</button>
+  {% if filtros.estado or filtros.prioridad or filtros.buscar %}
+    <a class="enlace" href="{{ url_for('index') }}">Limpiar</a>
+  {% endif %}
+</form>
+
+{% if tareas %}
+  <ul class="lista">
+    {% for tarea in tareas %}
+      <li class="tarea estado-{{ tarea.estado }}{% if tarea | vencida %} vencida{% endif %}">
+        <div class="tarea-info">
+          <h2>{{ tarea.titulo }}</h2>
+          {% if tarea.descripcion %}<p>{{ tarea.descripcion }}</p>{% endif %}
+          <div class="etiquetas">
+            <span class="chip prioridad-{{ tarea.prioridad }}">Prioridad {{ ETIQUETAS_PRIORIDAD[tarea.prioridad] | lower }}</span>
+            <span class="chip">{{ ETIQUETAS_ESTADO[tarea.estado] }}</span>
+            {% if tarea.fecha_limite %}
+              <span class="chip fecha">
+                {% if tarea | vencida %}Vencida · {% endif %}Vence {{ tarea.fecha_limite | fecha }}
+              </span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="acciones">
+          <form method="post" action="{{ url_for('actualizar_estado', tarea_id=tarea.id) }}">
+            {% if tarea.estado == 'completada' %}
+              <input type="hidden" name="estado" value="pendiente">
+              <button class="boton secundario" type="submit">Reabrir</button>
+            {% else %}
+              <input type="hidden" name="estado" value="completada">
+              <button class="boton" type="submit">Completar</button>
+            {% endif %}
+          </form>
+          <a class="boton secundario" href="{{ url_for('editar_tarea', tarea_id=tarea.id) }}">Editar</a>
+          <form method="post" action="{{ url_for('eliminar', tarea_id=tarea.id) }}"
+                onsubmit="return confirm('¿Eliminar esta tarea?');">
+            <button class="boton peligro" type="submit">Eliminar</button>
+          </form>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="vacio">No hay tareas que coincidan. <a href="{{ url_for('nueva_tarea') }}">Crea una nueva</a>.</p>
+{% endif %}
+{% endblock %}

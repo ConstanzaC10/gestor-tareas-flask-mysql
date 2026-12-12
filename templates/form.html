@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ 'Nueva tarea' if modo == 'nueva' else 'Editar tarea' }} · Gestor de Tareas{% endblock %}
+
+{% block contenido %}
+<h1>{{ 'Nueva tarea' if modo == 'nueva' else 'Editar tarea' }}</h1>
+
+<form class="formulario" method="post"
+      action="{{ url_for('nueva_tarea') if modo == 'nueva' else url_for('editar_tarea', tarea_id=tarea.id) }}">
+  <label for="titulo">Título *</label>
+  <input id="titulo" name="titulo" maxlength="120" required value="{{ tarea.titulo or '' }}">
+
+  <label for="descripcion">Descripción</label>
+  <textarea id="descripcion" name="descripcion" rows="4" maxlength="1000">{{ tarea.descripcion or '' }}</textarea>
+
+  <div class="fila">
+    <div>
+      <label for="estado">Estado</label>
+      <select id="estado" name="estado">
+        {% for clave, etiqueta in ETIQUETAS_ESTADO.items() %}
+          <option value="{{ clave }}" {% if tarea.estado == clave %}selected{% endif %}>{{ etiqueta }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="prioridad">Prioridad</label>
+      <select id="prioridad" name="prioridad">
+        {% for clave, etiqueta in ETIQUETAS_PRIORIDAD.items() %}
+          <option value="{{ clave }}" {% if tarea.prioridad == clave %}selected{% endif %}>{{ etiqueta }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="fecha_limite">Fecha límite</label>
+      <input id="fecha_limite" name="fecha_limite" type="date"
+             value="{{ tarea.fecha_limite.isoformat() if tarea.fecha_limite and tarea.fecha_limite is not string else (tarea.fecha_limite or '') }}">
+    </div>
+  </div>
+
+  <div class="acciones-form">
+    <button class="boton" type="submit">Guardar</button>
+    <a class="enlace" href="{{ url_for('index') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}
