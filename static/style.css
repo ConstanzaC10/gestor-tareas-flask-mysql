@@ -1,0 +1,117 @@
+:root {
+  --fondo: #f5f6fa;
+  --tarjeta: #ffffff;
+  --texto: #1f2937;
+  --suave: #6b7280;
+  --borde: #e5e7eb;
+  --primario: #4f46e5;
+  --primario-oscuro: #4338ca;
+  --peligro: #dc2626;
+  --alta: #dc2626;
+  --media: #d97706;
+  --baja: #059669;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: var(--tarjeta);
+  border-bottom: 1px solid var(--borde);
+}
+
+.marca { font-weight: 700; font-size: 1.15rem; color: var(--texto); text-decoration: none; }
+
+.contenedor { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+
+h1 { font-size: 1.4rem; }
+
+.boton {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--primario);
+  border-radius: 8px;
+  background: var(--primario);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.boton:hover { background: var(--primario-oscuro); }
+.boton.secundario { background: #fff; color: var(--primario); }
+.boton.secundario:hover { background: #eef2ff; }
+.boton.peligro { background: #fff; color: var(--peligro); border-color: #fecaca; }
+.boton.peligro:hover { background: #fef2f2; }
+
+.enlace { color: var(--primario); }
+
+.aviso { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; }
+.aviso-ok { background: #ecfdf5; color: #065f46; }
+.aviso-error { background: #fef2f2; color: #991b1b; }
+
+.resumen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.tarjeta-resumen {
+  display: flex; flex-direction: column; padding: 14px;
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px;
+  color: var(--suave); text-decoration: none;
+}
+.tarjeta-resumen.activa { border-color: var(--primario); box-shadow: 0 0 0 1px var(--primario); }
+.tarjeta-resumen .numero { font-size: 1.6rem; font-weight: 700; color: var(--texto); }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+.filtros input[type="search"] { flex: 1 1 220px; }
+
+input, select, textarea {
+  font: inherit; padding: 8px 10px;
+  border: 1px solid var(--borde); border-radius: 8px; background: #fff;
+}
+
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+
+.tarea {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 14px 16px; background: var(--tarjeta);
+  border: 1px solid var(--borde); border-left: 4px solid var(--primario); border-radius: 10px;
+}
+.tarea.estado-completada { opacity: 0.65; border-left-color: var(--baja); }
+.tarea.estado-completada h2 { text-decoration: line-through; }
+.tarea.vencida { border-left-color: var(--peligro); }
+.tarea h2 { font-size: 1.05rem; margin: 0 0 4px; }
+.tarea p { margin: 0 0 8px; color: var(--suave); }
+
+.etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 0.78rem; padding: 3px 8px; border-radius: 999px; background: #f3f4f6; color: var(--suave); }
+.chip.prioridad-alta { background: #fef2f2; color: var(--alta); }
+.chip.prioridad-media { background: #fffbeb; color: var(--media); }
+.chip.prioridad-baja { background: #ecfdf5; color: var(--baja); }
+.tarea.vencida .chip.fecha { background: #fef2f2; color: var(--peligro); font-weight: 600; }
+
+.acciones { display: flex; gap: 6px; align-items: flex-start; flex-shrink: 0; }
+.acciones form { margin: 0; }
+
+.formulario {
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--tarjeta); padding: 20px; border: 1px solid var(--borde); border-radius: 10px;
+}
+.formulario label { font-weight: 600; font-size: 0.9rem; margin-top: 8px; }
+.fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fila > div { display: flex; flex-direction: column; gap: 6px; }
+.acciones-form { display: flex; gap: 12px; align-items: center; margin-top: 16px; }
+
+.vacio { text-align: center; color: var(--suave); padding: 32px 0; }
+
+@media (max-width: 640px) {
+  .tarea { flex-direction: column; }
+  .fila, .resumen { grid-template-columns: 1fr; }
+}
